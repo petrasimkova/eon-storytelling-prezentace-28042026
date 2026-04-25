@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>E.ON Storytelling | Web prezentace</title>
+  <meta name="description" content="Moderní webová verze PPT prezentace." />
+  <style>
+    :root {
+      --primary: #E48312;
+      --secondary: #BD582C;
+      --dark: #000000;
+      --light: #FFFFFF;
+      --card: rgba(255, 255, 255, 0.82);
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Barlow", "Segoe UI", Arial, sans-serif;
+      color: var(--dark);
+      background: radial-gradient(circle at top right, var(--secondary), var(--primary));
+      min-height: 100vh;
+    }
+    .deck {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: translateX(30px) scale(0.98);
+      transition: opacity 320ms ease, transform 320ms ease;
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+    }
+    .slide.active {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      pointer-events: auto;
+    }
+    .slide-content {
+      width: min(1200px, 95vw);
+      min-height: min(78vh, 800px);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.4rem;
+      padding: 2rem;
+      border-radius: 24px;
+      background: var(--card);
+      backdrop-filter: blur(6px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .slide-content.with-images {
+      grid-template-columns: 1.15fr 1fr;
+    }
+    .eyebrow {
+      margin: 0 0 .7rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      font-size: .85rem;
+    }
+    h2 {
+      margin: 0 0 1rem;
+      font-size: clamp(1.8rem, 3vw, 3rem);
+      line-height: 1.1;
+      color: #1d242a;
+    }
+    ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: .7rem;
+      font-size: clamp(1rem, 1.5vw, 1.3rem);
+      line-height: 1.45;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(140px, 1fr));
+      gap: .8rem;
+      align-content: start;
+      max-height: 100%;
+      overflow: auto;
+      padding-right: .4rem;
+    }
+    .img-wrap {
+      margin: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #edf1f4;
+      border: 1px solid rgba(0,0,0,.06);
+      min-height: 120px;
+    }
+    .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .controls {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      display: flex;
+      gap: .5rem;
+      z-index: 20;
+    }
+    button {
+      border: 0;
+      border-radius: 999px;
+      background: #172026;
+      color: #fff;
+      padding: .65rem 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,.25);
+    }
+    .counter {
+      position: fixed;
+      left: 1rem;
+      bottom: 1rem;
+      z-index: 20;
+      background: rgba(0,0,0,.5);
+      color: #fff;
+      padding: .5rem .8rem;
+      border-radius: 10px;
+      font-size: .92rem;
+    }
+    @media (max-width: 980px) {
+      .slide-content.with-images {
+        grid-template-columns: 1fr;
+      }
+      .gallery {
+        grid-template-columns: repeat(2, minmax(120px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" id="deck">
+    
+            <section class="slide active" data-index="0">
+              <div class="slide-content with-images">
+                <div class="text">
+                  <p class="eyebrow">E.ON Storytelling</p>
+                  <h2>Storytelling</h2>
+                  <ul><li>Lady on 2025 - 2026</li></ul>
+                </div>
+                <div class='gallery'><figure class="img-wrap"><img src="assets/media/slide1-image4.png" alt="Slide 1 image" loading="lazy" /></figure><figure class="img-wrap"><img src="assets/media/slide1-image5.jpeg" alt="Slide 1 image" loading="lazy" /></figure><figure class="img-wrap"><img src="assets/media/slide1-image6.png" alt="Slide 1 image" loading="lazy" /></figure></div>
+              </div>
+            </section>
+            
+            <section class="slide" data-index="1">
+              <div class="slide-content with-images">
+                <div class="text">
+                  <p class="eyebrow">E.ON Storytelling</p>
+                  <h2>24 let zkušeností ve vzdělávání dospělých</h2>
+                  <ul><li>1 350+ zrealizovaných WS, školení</li><li>190+ klientů (zejména firemních)</li></ul>
+                </div>
+                <div class='gallery'><figure class="img-wrap"><img src="assets/media/slide2-image7.png" alt="Slide 2 image" loading="lazy" /></figure><figure class="img-wrap"><img src="assets/media/slide2-image8.jpeg" alt="Slide 2 image" loading="lazy" /></figure></div>
+              </div>
+            </section>
+            
+            <section class="slide" data-index="2">
+              <div class="slide-content with-images">
+                <div class="text">
+                  <p class="eyebrow">E.ON Storytelling</p>
+                  <h2>Co vás čeká?</h2>
+                  <ul><li>Proč jsou příběhy pro publikum zajímavé</li><li>Příběhové struktury</li><li>Praktický nácvik</li></ul>
+                </div>
+                <div class='gallery'><figure class="img-wrap"><img src="assets/media/slide3-image9.png" alt="Slide 3 image" loading="lazy" /></figure></div>
+              </div>
+            </section>
+            
+            <section class="slide" data-index="3">
+              <div class="slide-content with-images">
+                <div class="text">
+                  <p class="eyebrow">E.ON Storytelling</p>
+                  <h2>Na zahřátí</h2>
+                  <ul><li>Vyprávějte příběh svého jména</li></ul>
+                </div>
+                <div class='gallery'><figure class="img-wrap"><img src="assets/media/slide4-image10.png" alt="Slide 4 image" loading="lazy" /></figure><figure class="img-wrap"><img src="assets/media/slide4-image11.png" alt="Slide 4 image" loading="lazy" /></figure><figure class="img-wrap"><img src="assets/media/slide4-image9.png" alt="Slide 4 image" loading="lazy" /></figure></div>
+              </div>
+            </section>
+            
+            <section class="slide" data-index="4">
+              <div class="slide-content with-images">
+                <div class="text">
+                  <p class="eyebrow">E.ON Storytelling</p>
+                  <h2>Skupinový příběh - hra</h2>
+                  <ul><li>Po jednotlivých větách budete jako skupina tvořit příběh:</li><li>„Bylo nebylo…“ (jedna či více vět na úvod)</li><li>„Bohužel…“ (jedna či více vět)</li><li>„Naštěstí…“ (jedna či více vět)</li><li>„Bohužel…“</li><li>„Naštěstí…“</li><li>Vyprávíte v kolečku</li></ul>
+                </div>
+                <div class='gallery'><figure class="img-wrap"><img src="assets/media/slide5-image10.png" alt="Slide 5 image" loading="lazy" /></figure><figure class="img-wrap"><img src="assets/media/slide5-image12.png" alt="Slide 5 image" loading="lazy" /></figure><figure class="img-wrap"><img src="assets/media/slide5-image9.png" alt="Slide 5 image" loading="lazy" /></figure></div>
+              </div>
+            </section>
+            
+            <section class="slide" data-index="5">
+              <div class="slide-content with-images">
+                <div class="text">
+                  <p class="eyebrow">E.ON Storytelling</p>
+                  <h2>Snímek 6</h2>
+                  
+                </div>
+                <div class='gallery'><figure class="img-wrap"><img src="assets/media/slide6-image13.png" alt="Slide 6 image" loading="lazy" /></figure><figure class="img-wrap"><img src="assets/media/slide6-image14.png" alt="Slide 6 image" loading="lazy" /></figure></div>
+              </div>
+            </section>
+            
+            <section class="slide" data-index="6">
+              <div class="slide-content">
+                <div class="text">
+                  <p class="eyebrow">E.ON Storytelling</p>
+                  <h2>Dobrý příběh má…</h2>
+                  <ul><li>Strukturu</li><li>Dynamiku</li><li>Autenticitu vypravěče</li><li>Zapojení publika</li></ul>
+                </div>
+                
+              </div>
+            </section>
+            
+            <section class="slide" data-index="7">
+              <div class="slide-content with-images">
+                <div class="text">
+                  <p class="eyebrow">E.ON Storytelling</p>
+                  <h2>Výtahová věta (Elevator Speech)</h2>
+                  
+                </div>
+                <div class='gallery'><figure class="img-wrap"><img src="assets/media/slide8-image19.jpeg" alt="Slide 8 image" loading="lazy" /></figure></div>
+              </div>
+            </section>
+            
+            <section class="slide" data-index="8">
+              <div class="slide-content with-images">
+                <div class="text">
+                  <p class="eyebrow">E.ON Storytelling</p>
+                  <h2>Výtahová věta</h2>
+                  <ul><li>Jaké je</li><li>klíčové sdělení</li><li>vaší prezentace?</li><li>Ke</li><li>komu</li><li>mluvíte?</li><li>Jaké</li><li>změny</li><li>chcete  u posluchačů</li><li>dosáhnout</li><li>(v myšlení,</li><li>v cítění, v jednání)?</li></ul>
+                </div>
+                <div class='gallery'><figure class="img-wrap"><img src="assets/media/slide9-image20.png" alt="Slide 9 image" loading="lazy" /></figure></div>
+              </div>
+            </section>
+            
+            <section class="slide" data-index="9">
+              <div class="slide-content with-images">
+                <div class="text">
+                  <p class="eyebrow">E.ON Storytelling</p>
+                  <h2>Vaše výtahová věta</h2>
+                  <ul><li>Tato prezentace …………..…… (sloveso) ……….……………….……… (koho/komu)</li><li>………………………...………………………………..…….……….……………. (co/jaký/jaké),</li><li>aby ……………………...…………………………….……………………. (klíčová myšlenka).</li><li>Shrňte body 1 – 3 do jedné věty</li><li>Sdílejte s námi</li></ul>
+                </div>
+                <div class='gallery'><figure class="img-wrap"><img src="assets/media/slide10-image21.png" alt="Slide 10 image" loading="lazy" /></figure></div>
+              </div>
+            </section>
+            
+            <section class="slide" data-index="10">
+              <div class="slide-content with-images">
+                <div class="text">
+                  <p class="eyebrow">E.ON Storytelling</p>
+                  <h2>Proč</h2>
+                  <ul><li>příběhy</li><li>fungují</li><li>?</li></ul>
+                </div>
+                <div class='gallery'><figure class="img-wrap"><img src="assets/media/slide11-image22.png" alt="Slide 11 image" loading="lazy" /></figure></div>
+              </div>
+            </section>
+            
+            <section class="slide" data-index="11">
+              <div class="slide-content with-images">
+                <div class="text">
+                  <p class="eyebrow">E.ON Storytelling</p>
+                  <h2>Struktura</h2>
+                  <ul><li>KÁVA</li><li>:</li><li>příběh</li><li>,</li><li>který</li><li>VYSVĚTLUJE</li></ul>
+                </div>
+                <div class='gallery'><figure class="img-wrap"><img src="assets/media/slide12-image23.jpeg" alt="Slide 12 image" loading="lazy" /></figure></div>
+              </div>
+            </section>
+            
+            <section class="slide" data-index="12">
+              <div class="slide-content with-images">
+                <div class="text">
+                  <p class="eyebrow">E.ON Storytelling</p>
+                  <h2>K</h2>
+                  <ul><li>A</li><li>V</li><li>A</li><li>ontext</li><li>kce</li><li>ýsledek</li><li>co z toho?</li><li>Struktura je jako K-Á-V-A</li></ul>
+                </div>
+                <div class='gallery'><figure class="img-wrap"><img src="assets/media/slide13-image24.png" alt="Slide 13 image" loading="lazy" /></figure></div>
+              </div>
+            </section>
+            
+            <section class="slide" data-index="13">
+              <div class="slide-content with-images">
+                <div class="text">
+                  <p class="eyebrow">E.ON Storytelling</p>
+                  <h2>K-Á-V-A praxe</h2>
+                  <ul><li>Samostatná práce + krátké sdílení v projektové skupině</li><li>Vezměte strukturu své budoucí prezentace a rozepište ji do KÁVY</li><li>Výstup:</li><li>krátký příběh (5-7 min) pro budoucí prezentaci</li><li>cca</li><li>10 - 15 min</li></ul>
+                </div>
+                <div class='gallery'><figure class="img-wrap"><img src="assets/media/slide14-image25.png" alt="Slide 14 image" loading="lazy" /></figure><figure class="img-wrap"><img src="assets/media/slide14-image26.png" alt="Slide 14 image" loading="lazy" /></figure></div>
+              </div>
+            </section>
+            
+            <section class="slide" data-index="14">
+              <div class="slide-content with-images">
+                <div class="text">
+                  <p class="eyebrow">E.ON Storytelling</p>
+                  <h2>Struktura</h2>
+                  <ul><li>PIXAR:</li><li>příběh</li><li>,</li><li>který</li><li>POHNE</li></ul>
+                </div>
+                <div class='gallery'><figure class="img-wrap"><img src="assets/media/slide15-image27.jpeg" alt="Slide 15 image" loading="lazy" /></figure></div>
+              </div>
+            </section>
+            
+            <section class="slide" data-index="15">
+              <div class="slide-content with-images">
+                <div class="text">
+                  <p class="eyebrow">E.ON Storytelling</p>
+                  <h2>Kdysi dávno…</h2>
+                  <ul><li>Každý den…</li><li>Až jednoho dne…</li><li>A proto…</li><li>Až konečně…</li><li>A od té doby…</li><li>Příběhová struktura PIXAR</li></ul>
+                </div>
+                <div class='gallery'><figure class="img-wrap"><img src="assets/media/slide16-image28.png" alt="Slide 16 image" loading="lazy" /></figure></div>
+              </div>
+            </section>
+            
+            <section class="slide" data-index="16">
+              <div class="slide-content with-images">
+                <div class="text">
+                  <p class="eyebrow">E.ON Storytelling</p>
+                  <h2>PIXAR praxe</h2>
+                  <ul><li>Samostatná práce + krátké sdílení v projektové skupině</li><li>Vezměte stejné téma (z Kávy) a přepište ho do PIXAR verze</li><li>Výstup:</li><li>krátký příběh (5-7 min) pro budoucí prezentaci</li><li>cca</li><li>10 - 15 min</li></ul>
+                </div>
+                <div class='gallery'><figure class="img-wrap"><img src="assets/media/slide17-image26.png" alt="Slide 17 image" loading="lazy" /></figure><figure class="img-wrap"><img src="assets/media/slide17-image25.png" alt="Slide 17 image" loading="lazy" /></figure></div>
+              </div>
+            </section>
+            
+            <section class="slide" data-index="17">
+              <div class="slide-content with-images">
+                <div class="text">
+                  <p class="eyebrow">E.ON Storytelling</p>
+                  <h2>KÁVA vs. PIXAR</h2>
+                  <ul><li>Jaký je mezi příběhy</li><li>rozdíl</li><li>?</li></ul>
+                </div>
+                <div class='gallery'><figure class="img-wrap"><img src="assets/media/slide18-image29.png" alt="Slide 18 image" loading="lazy" /></figure></div>
+              </div>
+            </section>
+            
+            <section class="slide" data-index="18">
+              <div class="slide-content with-images">
+                <div class="text">
+                  <p class="eyebrow">E.ON Storytelling</p>
+                  <h2>KÁVA vs. PIXAR</h2>
+                  <ul><li>KÁVA = vysvětluji</li><li>PIXAR = rozhýbávám</li></ul>
+                </div>
+                <div class='gallery'><figure class="img-wrap"><img src="assets/media/slide19-image24.png" alt="Slide 19 image" loading="lazy" /></figure><figure class="img-wrap"><img src="assets/media/slide19-image28.png" alt="Slide 19 image" loading="lazy" /></figure></div>
+              </div>
+            </section>
+            
+            <section class="slide" data-index="19">
+              <div class="slide-content with-images">
+                <div class="text">
+                  <p class="eyebrow">E.ON Storytelling</p>
+                  <h2>AI příběhový pomocník</h2>
+                  
+                </div>
+                <div class='gallery'><figure class="img-wrap"><img src="assets/media/slide20-image30.jpeg" alt="Slide 20 image" loading="lazy" /></figure></div>
+              </div>
+            </section>
+            
+            <section class="slide" data-index="20">
+              <div class="slide-content with-images">
+                <div class="text">
+                  <p class="eyebrow">E.ON Storytelling</p>
+                  <h2>AI příběhový pomocník</h2>
+                  
+                </div>
+                <div class='gallery'><figure class="img-wrap"><img src="assets/media/slide21-image31.png" alt="Slide 21 image" loading="lazy" /></figure></div>
+              </div>
+            </section>
+            
+            <section class="slide" data-index="21">
+              <div class="slide-content with-images">
+                <div class="text">
+                  <p class="eyebrow">E.ON Storytelling</p>
+                  <h2>Závěrečná praxe</h2>
+                  <ul><li>Skupinová práce + předvedení ostatním</li><li>Připravte si skupinovou prezentaci svého projektu ve stylu příběhu</li><li>Výstup:</li><li>draft závěrečné prezentace projektu</li><li>cca</li><li>15 min</li></ul>
+                </div>
+                <div class='gallery'><figure class="img-wrap"><img src="assets/media/slide22-image26.png" alt="Slide 22 image" loading="lazy" /></figure><figure class="img-wrap"><img src="assets/media/slide22-image25.png" alt="Slide 22 image" loading="lazy" /></figure></div>
+              </div>
+            </section>
+            
+            <section class="slide" data-index="22">
+              <div class="slide-content with-images">
+                <div class="text">
+                  <p class="eyebrow">E.ON Storytelling</p>
+                  <h2>Snímek 23</h2>
+                  
+                </div>
+                <div class='gallery'><figure class="img-wrap"><img src="assets/media/slide23-image32.png" alt="Slide 23 image" loading="lazy" /></figure><figure class="img-wrap"><img src="assets/media/slide23-image33.png" alt="Slide 23 image" loading="lazy" /></figure></div>
+              </div>
+            </section>
+            
+  </main>
+  <p class="counter" id="counter"></p>
+  <nav class="controls">
+    <button id="prevBtn" type="button">Predchozi</button>
+    <button id="nextBtn" type="button">Dalsi</button>
+  </nav>
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const counter = document.getElementById('counter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    let index = 0;
+
+    function render() {
+      slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+      counter.textContent = `Snimka ${index + 1} / ${slides.length}`;
+    }
+
+    function next() {
+      index = (index + 1) % slides.length;
+      render();
+    }
+
+    function prev() {
+      index = (index - 1 + slides.length) % slides.length;
+      render();
+    }
+
+    nextBtn.addEventListener('click', next);
+    prevBtn.addEventListener('click', prev);
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') next();
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') prev();
+    });
+    let touchStartX = 0;
+    window.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, {passive: true});
+    window.addEventListener('touchend', (e) => {
+      const deltaX = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(deltaX) < 50) return;
+      if (deltaX < 0) next();
+      else prev();
+    }, {passive: true});
+    render();
+  </script>
+</body>
+</html>
